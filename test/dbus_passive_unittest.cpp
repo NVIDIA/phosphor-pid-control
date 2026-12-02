@@ -50,7 +50,7 @@ TEST(DbusPassiveTest, FactoryFailsWithInvalidType)
     std::string id = "id";
 
     auto helper = std::make_unique<DbusHelperMock>();
-    auto info = conf::SensorConfig();
+    auto info = conf::SensorConfig{};
 
     std::unique_ptr<ReadInterface> ri = DbusPassive::createDbusPassive(
         bus_mock, type, id, std::move(helper), &info, nullptr);
@@ -103,6 +103,7 @@ class DbusPassiveTestObj : public ::testing::Test
 
         auto info = conf::SensorConfig();
         info.unavailableAsFailed = true;
+        info.ignoreDbusMinMax = false;
         ri = DbusPassive::createDbusPassive(bus_mock, type, id,
                                             std::move(helper), &info, nullptr);
         passive = reinterpret_cast<DbusPassive*>(ri.get());
@@ -637,6 +638,7 @@ class DbusPassiveTestUnaSensorNotAsFailedObj : public ::testing::Test
 
         auto info = conf::SensorConfig();
         info.unavailableAsFailed = false;
+        info.ignoreDbusMinMax = false;
         ri = DbusPassive::createDbusPassive(bus_mock, type, id,
                                             std::move(helper), &info, nullptr);
         passive = reinterpret_cast<DbusPassive*>(ri.get());
@@ -844,7 +846,7 @@ class DbusPassiveTest3kMaxObj : public ::testing::Test
         EXPECT_CALL(*helper, thresholdsAsserted(StrEq("asdf"), StrEq(path)))
             .WillOnce(Return(false));
 
-        auto info = conf::SensorConfig();
+        auto info = conf::SensorConfig{};
         ri = DbusPassive::createDbusPassive(bus_mock, type, id,
                                             std::move(helper), &info, nullptr);
         passive = reinterpret_cast<DbusPassive*>(ri.get());

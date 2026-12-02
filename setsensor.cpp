@@ -86,6 +86,7 @@ static void SetManualMode(int8_t zone)
 }
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[])
+try
 {
     int rc = 0;
 
@@ -94,4 +95,9 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[])
     SetManualMode(zone);
     SetHostSensor();
     return rc;
+}
+catch (const sdbusplus::exception_t& ex)
+{
+    fprintf(stderr, "Unexpected D-Bus error: %s\n", ex.what());
+    return 1;
 }
